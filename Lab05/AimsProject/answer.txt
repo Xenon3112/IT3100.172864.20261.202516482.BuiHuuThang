@@ -1,0 +1,45 @@
+* Write a toString() method for the DigitalVideoDisc class. What should be the
+return type of this method?
+
+- Phương thức toString() có kiểu trả về là String.
+- Phương thức này trả về thông tin của DVD như id, title, category, director, length và cost.
+
+* Which classes are aggregates of other classes? Checking all constructors of whole classes if they initialize for their parts?
+
+Các lớp đóng vai trò chứa (aggregate) các đối tượng khác trong dự án AIMS:
+- Cart chứa danh sách các đối tượng Media.
+- Store chứa danh sách các đối tượng Media.
+- CompactDisc chứa danh sách các đối tượng Track.
+Các constructor cần khởi tạo danh sách để tránh lỗi NullPointerException khi thêm phần tử.
+
+* When overriding the equals() method of the Object class, you will have to cast the Object parameter obj to the type of Object that you are dealing with. For example, in the Media class, you must cast the Object obj to a Media, and then check the equality of the two objects’ attributes as the above requirements (i.e. title for Media; title and length for Track). If the passing object is not an instance of Media, what happens?
+
+- Nếu đối tượng obj không phải là một instance của Media, phép kiểm tra instanceof Media trả về false.
+- Khi đó, phương thức equals() nên trả về false và không thực hiện ép kiểu để tránh lỗi ClassCastException.
+
+* What class should implement the Comparable interface?
+
+- Lớp Media nên triển khai Comparable<Media> vì Book, DigitalVideoDisc và CompactDisc đều kế thừa từ Media.
+
+* In those classes, how should you implement the compareTo()method to reflect the ordering that we want?
+
+- Cài đặt compareTo() trong lớp Media để so sánh theo thứ tự mong muốn.
+Ví dụ, sắp xếp theo:
+- title tăng dần (A–Z).
+- Nếu trùng title, cost giảm dần.
+
+* Can we have two ordering rules of the item (by title then cost and by cost then title) if we use this Comparable interface approach?
+
+- Không thể định nghĩa trực tiếp hai quy tắc sắp xếp độc lập bằng một phương thức compareTo().
+Nếu muốn sắp xếp theo cả hai cách:
+- title tăng dần, sau đó cost giảm dần.
+- cost giảm dần, sau đó title tăng dần.
+Nên sử dụng Comparator, vì mỗi Comparator có thể định nghĩa một quy tắc riêng.
+
+* Suppose the DVDs have a different ordering rule from the other media types, that is by title, then decreasing length, then cost. How would you modify your code to allow this?
+
+- Có thể ghi đè compareTo() trong lớp DigitalVideoDisc để so sánh theo:
+1. title tăng dần.
+2. Nếu trùng title, length giảm dần.
+3. Nếu trùng length, cost tăng dần.
+- Tuy nhiên, cách này cần xử lý cẩn thận khi so sánh DVD với các loại Media khác để bảo đảm quy tắc so sánh nhất quán. Vì vậy, sử dụng một DVDComparator riêng sẽ phù hợp và an toàn hơn.
