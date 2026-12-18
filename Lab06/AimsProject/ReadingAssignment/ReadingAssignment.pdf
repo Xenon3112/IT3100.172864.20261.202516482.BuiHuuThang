@@ -1,0 +1,14 @@
+* What are the advantages of Polymorphism?
+
+- Giúp tái sử dụng mã nguồn.
+- Giúp chương trình linh hoạt hơn.
+- Dễ dàng mở rộng chương trình khi thêm lớp mới.
+= Giúp giảm sự phụ thuộc giữa các lớp.
+
+* How is Inheritance useful to achieve Polymorphism in Java?
+
+Kế thừa cho phép các lớp con có chung kiểu dữ liệu với lớp cha. Nhờ đó, ta có thể sử dụng biến kiểu lớp cha để tham chiếu đến đối tượng lớp con.Khi gọi phương thức đã được ghi đè, Java sẽ thực hiện phương thức tương ứng với đối tượng thực tế.
+
+* What are the differences between Polymorphism and Inheritance in Java?
+- Kế thừa (Inheritance): Cho phép lớp con sử dụng và mở rộng thuộc tính, phương thức của lớp cha.
+- Đa hình (Polymorphism): Cho phép các đối tượng khác nhau được xử lý thông qua cùng một kiểu dữ liệu chung nhưng có hành vi khác nhau.
