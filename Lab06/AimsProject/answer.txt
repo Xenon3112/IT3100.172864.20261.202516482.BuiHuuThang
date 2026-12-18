@@ -1,0 +1,26 @@
+Question 1. Compare the top-level containers in Swing and AWT.
+Answer:
+AWT sử dụng các container cấp cao nhất như Frame, Dialog và Window. Swing sử dụng JFrame, JDialog và JWindow. Các container của Swing có thêm root pane và content pane để quản lý các thành phần giao diện.
+
+Question 2. Compare the class names of components in AWT and Swing.
+Answer:
+Một số cặp thành phần tương ứng:
+- AWT Label - Swing JLabel
+- AWT TextField - Swing JTextField
+- AWT Button - Swing JButton
+- AWT TextArea - Swing JTextArea
+- AWT Panel - Swing JPanel
+- AWT Checkbox - Swing JCheckBox
+- AWT Choice - Swing JComboBox
+- AWT List - Swing JList
+- AWT MenuBar - Swing JMenuBar
+- AWT Menu - Swing JMenu
+- AWT MenuItem - Swing JMenuItem
+
+Question 3. Compare the event-handling of Swing and AWT applications.
+Answer:
+Cả AWT và Swing đều sử dụng mô hình delegation event. Khi người dùng thao tác, event source tạo ra một event và listener đã đăng ký sẽ xử lý event đó. Ví dụ, ActionListener sử dụng phương thức actionPerformed(). Cơ chế xử lý sự kiện cơ bản của hai thư viện là giống nhau.
+
+Question 4. Compare the resulting appearances of applications developed using AWT and Swing.
+Answer:
+AWT sử dụng các thành phần giao diện gốc của hệ điều hành nên giao diện có thể khác nhau giữa các hệ điều hành. Swing chủ yếu sử dụng các thành phần lightweight và hỗ trợ nhiều kiểu Look and Feel. Swing cũng cung cấp nhiều thành phần và khả năng tùy chỉnh giao diện hơn.
