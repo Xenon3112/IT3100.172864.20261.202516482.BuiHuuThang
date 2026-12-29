@@ -1,0 +1,73 @@
+package hust.soict.computerengineering.aims.screen.customer.controller;
+
+import hust.soict.computerengineering.aims.cart.Cart;
+import hust.soict.computerengineering.aims.media.Media;
+import hust.soict.computerengineering.aims.store.Store;
+
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.geometry.Insets;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.GridPane;
+
+import java.io.IOException;
+
+public class ViewStoreController {
+
+    @FXML
+    private GridPane gridPane;
+
+    private Store store;
+    private Cart cart;
+
+    public ViewStoreController(Store store, Cart cart) {
+        this.store = store;
+        this.cart = cart;
+    }
+
+    @FXML
+    public void initialize() {
+        final String ITEM_FXML_FILE_PATH =
+                "/hust/soict/computerengineering/aims/screen/customer/view/Item.fxml";
+
+        int column = 0;
+        int row = 1;
+
+        for (Media media : store.getItemsInStore()) {
+            try {
+                FXMLLoader fxmlLoader = new FXMLLoader();
+
+                fxmlLoader.setLocation(
+                        getClass().getResource(ITEM_FXML_FILE_PATH));
+
+                ItemController itemController =
+                        new ItemController(cart);
+
+                fxmlLoader.setController(itemController);
+
+                AnchorPane anchorPane = fxmlLoader.load();
+
+                itemController.setData(media);
+
+                if (column == 3) {
+                    column = 0;
+                    row++;
+                }
+
+                gridPane.add(anchorPane, column++, row);
+
+                GridPane.setMargin(anchorPane,
+                        new Insets(20, 10, 10, 10));
+
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+
+    @FXML
+    void btnViewCartPressed(ActionEvent event) {
+        CartController.open(event, store, cart);
+    }
+}
